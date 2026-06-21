@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@config "../tailwind.config.ts";
+
+@theme {
+  /* Set fonts to Arial/Helvetica sans-serif */
+  --font-sans: Arial, Helvetica, sans-serif;
+
+  /* Custom colors */
+  --color-canvas: #7a8aba;
+  --color-periwinkle: #8ba1d4;
+  --color-chrome-indigo: #3d4f97;
+  --color-carbon: #21242e;
+  --color-signal: #f68d1f;
+  --color-amber: #ecab37;
+  --color-nav-gold: #e48600;
+  --color-platinum: #dedede;
+
+  /* Border radius defaults to 0 (sharp), only full is rounded-full */
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-full: 9999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base style resets */
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Custom utility class for buttons and labels */
+@utility label-btn-uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@utility bg-halftone {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
