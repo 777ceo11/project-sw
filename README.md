@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI 발표 청중 시뮬레이터
 
-## Getting Started
+발표 대본을 넣으면 AI가 까다로운 청중이 되어 질문을 던지는 발표 연습 도구입니다.
 
-First, run the development server:
+**바로 써 보기:** https://project-sw-mu.vercel.app
+
+![AI 발표 청중 시뮬레이터 화면](docs/preview.webp)
+
+## 기능
+
+- 교수, 투자자, 대학생 중 청중을 고르면 관점에 맞는 질문 생성
+- 내 답변의 약한 부분을 파고드는 꼬리 질문
+- 질문마다 모범답안 보기
+- 연습이 끝나면 강점, 개선점, 10점 만점 점수로 피드백
+- 대화 기록을 txt 파일로 내려받기
+
+## 기술
+
+- Next.js 16, React 19, TypeScript, Tailwind CSS 4
+- Gemini API (`gemini-3.1-flash-lite`), JSON 스키마로 응답 형식 고정
+- Google Apps Script와 구글 시트 (연습 기록 저장)
+
+## 실행
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 에서 열립니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+환경 변수는 `.env.local`에 넣습니다.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| 이름 | 용도 |
+|---|---|
+| `GEMINI_API_KEY` | Gemini API 키 |
+| `GOOGLE_SHEETS_WEBAPP_URL` | 연습 기록을 저장하는 Apps Script 웹 앱 주소 |
